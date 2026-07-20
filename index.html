@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>dAIly_updates — AI & Machine Learning, one post a day</title>
+<meta name="description" content="dAIly_updates by Dr. Manikandan Moovendran — daily notes and explainers on AI and Machine Learning.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ============ TOKENS ============ */
+  :root{
+    --bg:#0B0E1F;
+    --bg-soft:#0F1330;
+    --surface:#141833;
+    --surface-2:#1B2044;
+    --line:rgba(237,238,247,0.10);
+    --line-strong:rgba(237,238,247,0.18);
+    --text:#ECEEF7;
+    --text-muted:#9AA0C0;
+    --text-faint:#6B7196;
+    --amber:#FFB454;
+    --amber-dim:#8A6A3A;
+    --teal:#5EEAD4;
+    --live:#FF6B6B;
+    --display:'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+    --body:'Source Serif 4', Georgia, serif;
+    --mono:'JetBrains Mono', ui-monospace, monospace;
+    --radius:14px;
+    --maxw:1120px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 600px at 15% -10%, rgba(255,180,84,0.08), transparent 60%),
+      radial-gradient(900px 500px at 90% 0%, rgba(94,234,212,0.06), transparent 55%),
+      var(--bg);
+    color:var(--text);
+    font-family:var(--body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4,.display{font-family:var(--display);letter-spacing:-0.02em;}
+  .mono{font-family:var(--mono);}
+  a{color:inherit;}
+  img{max-width:100%;}
+  ::selection{background:var(--amber);color:#1a1200;}
+  :focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:4px;}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;}
+
+  /* ============ NAV ============ */
+  header.site{
+    position:sticky;top:0;z-index:40;
+    background:rgba(11,14,31,0.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 24px;max-width:var(--maxw);margin:0 auto;
+  }
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;cursor:pointer;background:none;border:none;padding:0;}
+  .brand-dot{width:9px;height:9px;border-radius:50%;background:var(--live);box-shadow:0 0 0 3px rgba(255,107,107,0.18);flex:none;}
+  .brand-word{font-family:var(--display);font-weight:700;font-size:1.15rem;color:var(--text);}
+  .brand-word span{color:var(--amber);}
+  nav.links{display:flex;gap:4px;align-items:center;}
+  nav.links button{
+    font-family:var(--display);font-size:0.92rem;font-weight:500;
+    background:none;border:none;color:var(--text-muted);
+    padding:9px 14px;border-radius:999px;cursor:pointer;
+    transition:color .15s ease, background .15s ease;
+  }
+  nav.links button:hover{color:var(--text);background:var(--surface);}
+  nav.links button[aria-current="page"]{color:var(--bg);background:var(--amber);}
+
+  /* ============ SECTIONS visibility ============ */
+  .view{display:none;}
+  .view.active{display:block;}
+
+  /* ============ HERO ============ */
+  .hero{padding:72px 0 28px;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:var(--mono);font-size:0.76rem;letter-spacing:0.08em;text-transform:uppercase;
+    color:var(--teal);border:1px solid rgba(94,234,212,0.28);background:rgba(94,234,212,0.06);
+    padding:6px 12px;border-radius:999px;margin-bottom:22px;
+  }
+  .eyebrow .pulse{width:6px;height:6px;border-radius:50%;background:var(--teal);}
+  .hero h1{
+    font-size:clamp(2.4rem, 6vw, 4.2rem);
+    font-weight:700;margin:0 0 18px;line-height:1.02;
+  }
+  .hero h1 .a{color:var(--amber);}
+  .hero p.lede{
+    font-family:var(--body);font-size:1.18rem;color:var(--text-muted);
+    max-width:56ch;margin:0 0 30px;
+  }
+  .hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:44px;}
+  .btn{
+    font-family:var(--display);font-weight:600;font-size:0.94rem;
+    padding:12px 22px;border-radius:10px;border:1px solid transparent;
+    cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;
+    transition:transform .15s ease, background .15s ease, border-color .15s ease;
+  }
+  .btn:active{transform:translateY(1px);}
+  .btn-primary{background:var(--amber);color:#1a1200;}
+  .btn-primary:hover{background:#ffc478;}
+  .btn-ghost{background:transparent;border-color:var(--line-strong);color:var(--text);}
+  .btn-ghost:hover{border-color:var(--teal);color:var(--teal);}
+
+  /* ===== signature: signal ticker ===== */
+  .signal{
+    border:1px solid var(--line);background:var(--surface);
+    border-radius:var(--radius);overflow:hidden;margin-bottom:8px;
+  }
+  .signal-head{
+    display:flex;align-items:center;gap:10px;padding:10px 16px;
+    border-bottom:1px solid var(--line);font-family:var(--mono);font-size:0.72rem;
+    letter-spacing:0.08em;text-transform:uppercase;color:var(--text-faint);
+  }
+  .signal-head .live{color:var(--live);display:inline-flex;align-items:center;gap:6px;}
+  .signal-head .live::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--live);animation:blink 1.6s ease-in-out infinite;}
+  .bars{display:flex;align-items:flex-end;gap:2px;height:14px;margin-left:auto;}
+  .bars i{display:block;width:3px;background:var(--teal);border-radius:1px;opacity:0.85;
+    animation:bar 1.2s ease-in-out infinite;}
+  .bars i:nth-child(1){height:40%;animation-delay:0s;}
+  .bars i:nth-child(2){height:90%;animation-delay:.15s;}
+  .bars i:nth-child(3){height:60%;animation-delay:.3s;}
+  .bars i:nth-child(4){height:100%;animation-delay:.45s;}
+  .bars i:nth-child(5){height:50%;animation-delay:.6s;}
+  @keyframes bar{0%,100%{transform:scaleY(0.5);}50%{transform:scaleY(1);}}
+  @keyframes blink{0%,100%{opacity:1;}50%{opacity:0.25;}}
+
+  .ticker-track{overflow:hidden;position:relative;padding:14px 0;}
+  .ticker-move{display:flex;gap:0;width:max-content;animation:scroll 38s linear infinite;}
+  .ticker-track:hover .ticker-move{animation-play-state:paused;}
+  .ticker-item{
+    font-family:var(--mono);font-size:0.88rem;color:var(--text-muted);
+    display:flex;align-items:center;gap:12px;padding:0 28px;white-space:nowrap;
+  }
+  .ticker-item::before{content:"▲";color:var(--amber);font-size:0.6rem;}
+  @keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+  @media (prefers-reduced-motion: reduce){
+    .ticker-move{animation:none;}
+    .bars i{animation:none;}
+    .signal-head .live::before{animation:none;}
+    html{scroll-behavior:auto;}
+  }
+
+  /* ============ SECTION LABELS ============ */
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:64px 0 22px;flex-wrap:wrap;}
+  .section-head h2{font-size:1.5rem;margin:0;}
+  .section-head .tag{font-family:var(--mono);font-size:0.76rem;color:var(--text-faint);letter-spacing:0.06em;text-transform:uppercase;}
+
+  /* ============ POST GRID / CARDS ============ */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  @media (max-width:880px){.grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:620px){.grid{grid-template-columns:1fr;}}
+
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px;cursor:pointer;display:flex;flex-direction:column;gap:12px;
+    transition:border-color .15s ease, transform .15s ease;
+    text-align:left;color:inherit;font:inherit;
+  }
+  .card:hover{border-color:var(--line-strong);transform:translateY(-2px);}
+  .chip{
+    align-self:flex-start;font-family:var(--mono);font-size:0.7rem;letter-spacing:0.05em;text-transform:uppercase;
+    color:var(--teal);border:1px solid rgba(94,234,212,0.3);background:rgba(94,234,212,0.06);
+    padding:4px 10px;border-radius:999px;
+  }
+  .card h3{margin:0;font-size:1.18rem;line-height:1.3;}
+  .card p{margin:0;color:var(--text-muted);font-size:0.95rem;flex:1;}
+  .card .meta{font-family:var(--mono);font-size:0.75rem;color:var(--text-faint);display:flex;gap:10px;}
+
+  .card.local{border-color:rgba(255,180,84,0.35);}
+
+  /* ============ POST READER ============ */
+  .reader{max-width:74ch;margin:40px auto 90px;}
+  .reader .back{background:none;border:none;color:var(--text-muted);font-family:var(--display);font-size:0.9rem;cursor:pointer;margin-bottom:26px;padding:0;}
+  .reader .back:hover{color:var(--amber);}
+  .reader .meta-row{display:flex;gap:12px;align-items:center;margin-bottom:14px;flex-wrap:wrap;}
+  .reader h1{font-size:clamp(1.8rem,4vw,2.6rem);margin:0 0 18px;}
+  .reader .body-copy p{margin:0 0 20px;font-size:1.08rem;color:#D9DBEA;}
+  .reader .body-copy{border-top:1px solid var(--line);padding-top:26px;}
+
+  /* ============ BLOGGING VIEW ============ */
+  .composer{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px;margin-bottom:20px;
+  }
+  .composer h2{margin:0 0 6px;font-size:1.3rem;}
+  .composer .hint{font-family:var(--mono);font-size:0.8rem;color:var(--text-faint);margin:0 0 22px;}
+  .field{margin-bottom:16px;display:flex;flex-direction:column;gap:6px;}
+  .field label{font-family:var(--display);font-size:0.85rem;color:var(--text-muted);font-weight:500;}
+  .field input, .field select, .field textarea{
+    background:var(--bg-soft);border:1px solid var(--line-strong);color:var(--text);
+    border-radius:8px;padding:11px 13px;font-family:var(--body);font-size:0.98rem;resize:vertical;
+  }
+  .field textarea{min-height:160px;line-height:1.6;}
+  .field input:focus, .field select:focus, .field textarea:focus{border-color:var(--teal);}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  @media (max-width:600px){.row2{grid-template-columns:1fr;}}
+  .composer-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:6px;flex-wrap:wrap;}
+  .status-msg{font-family:var(--mono);font-size:0.8rem;color:var(--teal);min-height:1em;}
+
+  .filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px;}
+  .filter-chip{
+    font-family:var(--mono);font-size:0.78rem;padding:7px 13px;border-radius:999px;
+    border:1px solid var(--line-strong);background:transparent;color:var(--text-muted);cursor:pointer;
+  }
+  .filter-chip[aria-pressed="true"]{background:var(--amber);color:#1a1200;border-color:var(--amber);}
+
+  .post-row{
+    display:flex;justify-content:space-between;align-items:center;gap:16px;
+    padding:16px 4px;border-bottom:1px solid var(--line);cursor:pointer;
+  }
+  .post-row:hover .post-row-title{color:var(--amber);}
+  .post-row-title{font-family:var(--display);font-weight:600;transition:color .15s ease;}
+  .post-row-meta{font-family:var(--mono);font-size:0.76rem;color:var(--text-faint);white-space:nowrap;}
+  .del-btn{background:none;border:1px solid var(--line-strong);color:var(--text-faint);border-radius:6px;padding:5px 9px;font-family:var(--mono);font-size:0.72rem;cursor:pointer;}
+  .del-btn:hover{color:var(--live);border-color:var(--live);}
+
+  /* ============ CONTACT VIEW ============ */
+  .contact-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:start;}
+  @media (max-width:800px){.contact-grid{grid-template-columns:1fr;}}
+  .about-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;}
+  .about-card h3{margin-top:0;}
+  .about-card p{color:var(--text-muted);font-size:0.98rem;}
+  .contact-links{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-direction:column;gap:10px;}
+  .contact-links a{font-family:var(--mono);font-size:0.88rem;color:var(--teal);text-decoration:none;}
+  .contact-links a:hover{text-decoration:underline;}
+
+  /* ============ FOOTER ============ */
+  footer{border-top:1px solid var(--line);margin-top:80px;padding:30px 0 50px;}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+  footer p{margin:0;font-family:var(--mono);font-size:0.78rem;color:var(--text-faint);}
+  footer .heart{color:var(--amber);}
+
+  .empty{color:var(--text-faint);font-family:var(--mono);font-size:0.9rem;padding:30px 0;}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <button class="brand" id="logoBtn" aria-label="dAIly_updates home">
+      <span class="brand-dot"></span>
+      <span class="brand-word">dAIly<span>_</span>updates</span>
+    </button>
+    <nav class="links" id="mainNav">
+      <button data-view="home" aria-current="page">Home</button>
+      <button data-view="blogging">Blogging</button>
+      <button data-view="contact">Contact</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ============ HOME ============ -->
+  <section class="view active" id="view-home">
+    <div class="hero">
+      <span class="eyebrow"><span class="pulse"></span> New transmission daily</span>
+      <h1>A running signal on <span class="a">AI</span> &amp; Machine Learning.</h1>
+      <p class="lede">One post a day from the research desk of Dr. Manikandan Moovendran — plain-language notes on the models, methods and papers actually worth your attention.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#latest">Read the latest post</a>
+        <button class="btn btn-ghost" data-view="blogging">Browse all posts</button>
+      </div>
+
+      <div class="signal">
+        <div class="signal-head">
+          <span class="live">On air</span>
+          <span>today's feed</span>
+          <div class="bars"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="ticker-track">
+          <div class="ticker-move" id="tickerMove"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-head" id="latest">
+      <h2>Latest from the lab</h2>
+      <span class="tag" id="postCount"></span>
+    </div>
+    <div class="grid" id="homeGrid"></div>
+  </section>
+
+  <!-- ============ POST READER (shared) ============ -->
+  <section class="view" id="view-reader">
+    <div class="reader" id="readerBody"></div>
+  </section>
+
+  <!-- ============ BLOGGING ============ -->
+  <section class="view" id="view-blogging">
+    <div class="section-head" style="margin-top:48px;">
+      <h2>Blogging</h2>
+      <span class="tag">write · publish · archive</span>
+    </div>
+
+    <div class="composer">
+      <h2>Write today's post</h2>
+      <p class="hint">Posts you publish here are saved in this browser, so they'll show up on this device right away. Ask me any time to bake a new post permanently into the site for every visitor — I can update the file for you in seconds.</p>
+      <form id="postForm">
+        <div class="row2">
+          <div class="field">
+            <label for="pTitle">Title</label>
+            <input type="text" id="pTitle" required placeholder="e.g. Why Attention Still Runs the Show">
+          </div>
+          <div class="field">
+            <label for="pCategory">Category</label>
+            <select id="pCategory">
+              <option>LLMs & NLP</option>
+              <option>Computer Vision</option>
+              <option>Robotics & Edge AI</option>
+              <option>Research Notes</option>
+              <option>Opinion</option>
+              <option>Emerging Tech</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="pExcerpt">Short excerpt (shows on the card)</label>
+          <input type="text" id="pExcerpt" required placeholder="One line that sums up today's post">
+        </div>
+        <div class="field">
+          <label for="pContent">Post content</label>
+          <textarea id="pContent" required placeholder="Write today's update here. Start a new line to start a new paragraph."></textarea>
+        </div>
+        <div class="composer-actions">
+          <span class="status-msg" id="statusMsg"></span>
+          <button type="submit" class="btn btn-primary">Publish post</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="filter-row" id="filterRow"></div>
+    <div id="postList"></div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="view" id="view-contact">
+    <div class="section-head" style="margin-top:48px;">
+      <h2>Contact</h2>
+      <span class="tag">say hello</span>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <form id="contactForm">
+          <div class="field">
+            <label for="cName">Name</label>
+            <input type="text" id="cName" required placeholder="Your name">
+          </div>
+          <div class="field">
+            <label for="cEmail">Email</label>
+            <input type="email" id="cEmail" required placeholder="you@example.com">
+          </div>
+          <div class="field">
+            <label for="cMessage">Message</label>
+            <textarea id="cMessage" required placeholder="Question, feedback, or a topic you'd like covered..." style="min-height:140px;"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Send message</button>
+          <p class="hint mono" style="margin-top:12px;color:var(--text-faint);font-size:0.78rem;">Opens your email app with this message ready to send.</p>
+        </form>
+      </div>
+      <div class="about-card">
+        <h3>Dr. Manikandan Moovendran</h3>
+        <p>Faculty member and researcher working across federated learning, explainable AI, and edge-cloud systems for next-generation networks. dAIly_updates is an open notebook — one post a day on what's actually moving in AI and ML.</p>
+        <ul class="contact-links">
+          <!-- EDIT-ME: replace with your real details -->
+          <li>✉ <a href="mailto:manikandan@example.com">manikandan@example.com</a></li>
+          <li>🔗 <a href="#" target="_blank" rel="noopener">linkedin.com/in/your-profile</a></li>
+          <li>🎓 <a href="#" target="_blank" rel="noopener">Google Scholar profile</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>© <span id="year"></span> dAIly_updates — owned &amp; written by Dr. Manikandan Moovendran</p>
+    <p>built with <span class="heart">♦</span> for the AI-curious</p>
+  </div>
+</footer>
+
+<script>
+/* =========================================================
+   dAIly_updates — single-file blog app
+   Edit SEED_POSTS below any time to bake new posts in
+   permanently for every visitor (recommended for daily use).
+   Posts published through the "Blogging" form are stored in
+   this browser's localStorage only.
+========================================================= */
+
+const SEED_POSTS = [
+  {
+    id: "seed-1",
+    title: "Why Attention Still Runs the Show",
+    category: "LLMs & NLP",
+    date: "2026-07-18",
+    excerpt: "A plain-language look at why the transformer's attention mechanism remains the backbone of almost every modern language model.",
+    content: `Every few months someone announces the "death" of the transformer, and every few months attention quietly keeps winning. The core idea is simple: instead of reading a sentence strictly left to right, the model learns which earlier words matter most for understanding the current one, and weighs them accordingly.
+
+That simplicity is the whole point. It scales well with more data and more compute, it parallelizes cleanly on modern hardware, and it has proven flexible enough to absorb images, audio, and even protein sequences with only modest tweaks.
+
+None of this means attention is the final answer. State-space models and hybrid architectures are closing the efficiency gap for very long sequences, and that's worth watching closely. But for now, if you're learning one architecture deeply, it should still be this one.`
+  },
+  {
+    id: "seed-2",
+    title: "Edge AI for 6G Healthcare Networks: Notes from the Field",
+    category: "Research Notes",
+    date: "2026-07-15",
+    excerpt: "Pushing inference to the edge changes the whole calculus for latency-sensitive healthcare applications.",
+    content: `Healthcare monitoring has a low tolerance for lag. A vitals model that takes half a second too long to flag an anomaly isn't just slow, it's a missed intervention. That's why so much recent work — including a good chunk of my own — focuses on moving inference off distant cloud servers and onto the edge, closer to the patient.
+
+The tricky part is quality of service. Edge devices are resource-constrained, and 6G networks promise low latency but real-world conditions rarely match the spec sheet. Federated and QoS-aware scheduling frameworks try to bridge that gap, deciding in real time whether a given task should run locally, at a nearby edge node, or fall back to the cloud.
+
+The lesson worth repeating: in latency-critical domains, the architecture question isn't "how accurate is the model," it's "how reliably can we deliver that accuracy under real network conditions." Those are very different engineering problems.`
+  },
+  {
+    id: "seed-3",
+    title: "Explainable AI Isn't Optional Anymore",
+    category: "Opinion",
+    date: "2026-07-12",
+    excerpt: "In domains like medical diagnosis, a model that can't explain itself is a model that shouldn't ship.",
+    content: `There's a version of machine learning research where accuracy is the only metric that matters. That version doesn't survive contact with a hospital, a courtroom, or a loan office. In those settings, a clinician or a regulator is going to ask "why did the model say this," and "because the weights said so" is not an acceptable answer.
+
+Tools like SHAP and attention-based visualizations don't fully solve interpretability, but they change the conversation. Instead of a black box, you get a ranked list of which features pushed a prediction one way or another — something a domain expert can actually sanity-check.
+
+My own work on multi-modal cancer detection leans on exactly this: a model is only as useful as a clinician's willingness to trust it, and trust is built through explanation, not just benchmark scores.`
+  },
+  {
+    id: "seed-4",
+    title: "A Field Guide to Vision Transformers",
+    category: "Computer Vision",
+    date: "2026-07-09",
+    excerpt: "How ViTs took the ideas that worked for text and rebuilt them for pixels — and where CNNs still hold their ground.",
+    content: `Vision Transformers treat an image the way a language model treats a sentence: chop it into patches, treat each patch like a "word," and let attention figure out which patches matter to which. It sounds almost too simple to work, and yet at sufficient data scale, it outperforms convolutional networks on a range of benchmarks.
+
+The catch is that word "scale." ViTs lack the built-in assumptions convolutions have about images — that nearby pixels are related, that patterns repeat across a scene. Without a lot of training data, they struggle to learn those assumptions from scratch.
+
+That's why hybrid designs are so common in practice: convolutional stems for efficient early feature extraction, attention layers for long-range reasoning. If you're choosing an architecture for a resource-constrained project, don't assume "newer" means "better" — it depends entirely on how much data you actually have.`
+  },
+  {
+    id: "seed-5",
+    title: "Federated Learning: Privacy Without the Performance Tax",
+    category: "Research Notes",
+    date: "2026-07-05",
+    excerpt: "You don't have to choose between keeping data private and keeping your model sharp — but the tradeoffs are real.",
+    content: `Federated learning flips the usual training setup: instead of moving data to a central server, you move the model to the data. Devices train locally on their own private data and only share model updates, which get aggregated centrally. No raw data ever leaves the device.
+
+This is a big deal for anything touching healthcare, finance, or personal devices, where centralizing sensitive data is a legal and ethical minefield. But it isn't free. Non-uniform data across devices ("non-IID" data, in the jargon) can slow convergence and introduce bias if you're not careful with your aggregation strategy.
+
+The practical takeaway from recent work: federated setups need QoS-aware scheduling as much as centralized ones do, because the bottleneck usually isn't the model, it's the network and device heterogeneity underneath it.`
+  },
+  {
+    id: "seed-6",
+    title: "Quantum-AI at the Grid Edge",
+    category: "Emerging Tech",
+    date: "2026-07-01",
+    excerpt: "Quantum-assisted optimization is still early, but smart grids are one of the few places it might matter soon.",
+    content: `Smart grids are, at their core, enormous optimization problems: balance supply and demand, route power efficiently, respond to failures in milliseconds, all while accounting for renewable sources that don't produce power on a fixed schedule. Classical AI already helps here, but some of these optimization problems scale so badly that even good heuristics start to strain.
+
+That's the opening for quantum-assisted approaches — not quantum computers replacing classical ones, but quantum-inspired optimization routines handling the specific sub-problems where classical methods hit a wall, like combinatorial routing and load balancing.
+
+It's early, and most of what's published today is simulation rather than deployment on real hardware. But paired with AI-driven forecasting, it's one of the more credible paths toward grids that can absorb far more renewable energy without becoming unstable.`
+  }
+];
+
+const TICKER_ITEMS = [
+  "Attention mechanisms remain the backbone of modern LLMs",
+  "Federated learning trades a little accuracy for a lot of privacy",
+  "Vision Transformers need scale to beat CNNs — not always available",
+  "Explainability is becoming a shipping requirement, not a nice-to-have",
+  "Edge inference is the real bottleneck in latency-critical AI",
+  "Quantum-assisted optimization is inching toward the power grid",
+  "New post every day — check back tomorrow for the next one"
+];
+
+const STORAGE_KEY = "daily_updates_posts_v1";
+
+function loadLocalPosts(){
+  try{ return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
+  catch(e){ return []; }
+}
+function saveLocalPosts(posts){
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
+}
+function allPosts(){
+  const local = loadLocalPosts();
+  return [...local, ...SEED_POSTS].sort((a,b)=> new Date(b.date) - new Date(a.date));
+}
+function fmtDate(d){
+  return new Date(d + "T00:00:00").toLocaleDateString(undefined,{month:"short", day:"numeric", year:"numeric"});
+}
+
+/* ---------- routing ---------- */
+const views = document.querySelectorAll(".view");
+function showView(name){
+  views.forEach(v => v.classList.toggle("active", v.id === "view-" + name));
+  document.querySelectorAll("nav.links button[data-view]").forEach(b=>{
+    if(b.dataset.view === name) b.setAttribute("aria-current","page");
+    else b.removeAttribute("aria-current");
+  });
+  window.scrollTo({top:0, behavior:"instant" in window ? "instant" : "auto"});
+}
+document.querySelectorAll("[data-view]").forEach(el=>{
+  el.addEventListener("click", ()=> showView(el.dataset.view));
+});
+document.getElementById("logoBtn").addEventListener("click", ()=> showView("home"));
+
+/* ---------- ticker ---------- */
+function renderTicker(){
+  const items = TICKER_ITEMS.concat(TICKER_ITEMS); // duplicate for seamless loop
+  document.getElementById("tickerMove").innerHTML =
+    items.map(t => `<span class="ticker-item">${escapeHtml(t)}</span>`).join("");
+}
+
+/* ---------- cards / grid ---------- */
+function cardHtml(post, isLocal){
+  return `
+    <button class="card ${isLocal?'local':''}" data-id="${post.id}">
+      <span class="chip">${escapeHtml(post.category)}</span>
+      <h3>${escapeHtml(post.title)}</h3>
+      <p>${escapeHtml(post.excerpt)}</p>
+      <span class="meta"><span>${fmtDate(post.date)}</span>${isLocal ? '<span>· saved on this device</span>' : ''}</span>
+    </button>`;
+}
+
+function renderHome(){
+  const posts = allPosts();
+  const local = loadLocalPosts();
+  const localIds = new Set(local.map(p=>p.id));
+  document.getElementById("postCount").textContent = posts.length + " post" + (posts.length===1?"":"s") + " and counting";
+  const top = posts.slice(0,6);
+  document.getElementById("homeGrid").innerHTML = top.map(p => cardHtml(p, localIds.has(p.id))).join("");
+  attachCardHandlers("homeGrid");
+}
+
+function attachCardHandlers(containerId){
+  document.getElementById(containerId).querySelectorAll(".card").forEach(card=>{
+    card.addEventListener("click", ()=> openReader(card.dataset.id));
+  });
+}
+
+/* ---------- reader ---------- */
+function openReader(id){
+  const post = allPosts().find(p=>p.id===id);
+  if(!post) return;
+  const paragraphs = post.content.split(/\n\s*\n/).map(p=>`<p>${escapeHtml(p.trim())}</p>`).join("");
+  document.getElementById("readerBody").innerHTML = `
+    <button class="back">← Back</button>
+    <div class="meta-row">
+      <span class="chip">${escapeHtml(post.category)}</span>
+      <span class="mono" style="color:var(--text-faint);font-size:0.8rem;">${fmtDate(post.date)}</span>
+    </div>
+    <h1>${escapeHtml(post.title)}</h1>
+    <div class="body-copy">${paragraphs}</div>
+  `;
+  document.querySelector("#readerBody .back").addEventListener("click", ()=> history.length ? showView(lastView) : showView("home"));
+  lastView = document.querySelector('.view.active').id.replace('view-','');
+  showView("reader");
+}
+let lastView = "home";
+
+/* ---------- blogging view ---------- */
+const CATEGORIES = ["All","LLMs & NLP","Computer Vision","Robotics & Edge AI","Research Notes","Opinion","Emerging Tech"];
+let activeFilter = "All";
+
+function renderFilters(){
+  document.getElementById("filterRow").innerHTML = CATEGORIES.map(c=>
+    `<button class="filter-chip" data-cat="${escapeHtml(c)}" aria-pressed="${c===activeFilter}">${escapeHtml(c)}</button>`
+  ).join("");
+  document.querySelectorAll(".filter-chip").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      activeFilter = btn.dataset.cat;
+      renderFilters();
+      renderPostList();
+    });
+  });
+}
+
+function renderPostList(){
+  const posts = allPosts().filter(p => activeFilter==="All" || p.category===activeFilter);
+  const local = loadLocalPosts();
+  const localIds = new Set(local.map(p=>p.id));
+  const list = document.getElementById("postList");
+  if(posts.length===0){
+    list.innerHTML = `<p class="empty">No posts in this category yet.</p>`;
+    return;
+  }
+  list.innerHTML = posts.map(p => `
+    <div class="post-row" data-id="${p.id}">
+      <div>
+        <div class="post-row-title">${escapeHtml(p.title)}</div>
+        <div class="post-row-meta">${escapeHtml(p.category)} · ${fmtDate(p.date)}${localIds.has(p.id) ? ' · saved on this device' : ''}</div>
+      </div>
+      ${localIds.has(p.id) ? `<button class="del-btn" data-del="${p.id}">Delete</button>` : ''}
+    </div>
+  `).join("");
+
+  list.querySelectorAll(".post-row").forEach(row=>{
+    row.addEventListener("click", (e)=>{
+      if(e.target.closest("[data-del]")) return;
+      openReader(row.dataset.id);
+    });
+  });
+  list.querySelectorAll("[data-del]").forEach(btn=>{
+    btn.addEventListener("click", (e)=>{
+      e.stopPropagation();
+      const id = btn.dataset.del;
+      const remaining = loadLocalPosts().filter(p=>p.id!==id);
+      saveLocalPosts(remaining);
+      renderPostList();
+      renderHome();
+    });
+  });
+}
+
+document.getElementById("postForm").addEventListener("submit", (e)=>{
+  e.preventDefault();
+  const title = document.getElementById("pTitle").value.trim();
+  const category = document.getElementById("pCategory").value;
+  const excerpt = document.getElementById("pExcerpt").value.trim();
+  const content = document.getElementById("pContent").value.trim();
+  if(!title || !excerpt || !content) return;
+
+  const post = {
+    id: "local-" + Date.now(),
+    title, category, excerpt, content,
+    date: new Date().toISOString().slice(0,10)
+  };
+  const local = loadLocalPosts();
+  local.unshift(post);
+  saveLocalPosts(local);
+
+  e.target.reset();
+  const status = document.getElementById("statusMsg");
+  status.textContent = "Published — saved to this browser.";
+  setTimeout(()=> status.textContent = "", 3500);
+
+  activeFilter = "All";
+  renderFilters();
+  renderPostList();
+  renderHome();
+});
+
+/* ---------- contact form ---------- */
+document.getElementById("contactForm").addEventListener("submit", (e)=>{
+  e.preventDefault();
+  const name = document.getElementById("cName").value.trim();
+  const email = document.getElementById("cEmail").value.trim();
+  const message = document.getElementById("cMessage").value.trim();
+  const to = "manikandan@example.com"; // EDIT-ME: replace with your real email
+  const subject = encodeURIComponent("Message from dAIly_updates — " + name);
+  const body = encodeURIComponent(message + "\n\n— " + name + " (" + email + ")");
+  window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+});
+
+/* ---------- utils ---------- */
+function escapeHtml(str){
+  return String(str)
+    .replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;")
+    .replaceAll('"',"&quot;").replaceAll("'","&#039;");
+}
+
+/* ---------- init ---------- */
+document.getElementById("year").textContent = new Date().getFullYear();
+renderTicker();
+renderHome();
+renderFilters();
+renderPostList();
+</script>
+</body>
+</html>
